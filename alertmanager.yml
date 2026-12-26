@@ -1,0 +1,18 @@
+global:
+  smtp_smarthost: smtp.gmail.com:587
+  smtp_from: YOUR_EMAIL
+  smtp_auth_username: YOUR_EMAIL
+  smtp_auth_password: APP_PASSWORD
+
+route:
+  receiver: email
+  group_by: [alertname]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 1h
+
+receivers:
+  - name: email
+    email_configs:
+      - to: YOUR_EMAIL
+        send_resolved: true
